@@ -1,0 +1,96 @@
+R1-LGomez0701#show running-config
+Building configuration...
+
+Current configuration : 1078 bytes
+!
+! Last configuration change at 10:52:15 UTC Fri Dec 11 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname R1-LGomez0701
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 5 $1$m4e1$fGBTuoD8ipdISnrw62SvZ.
+!
+no aaa new-model
+no ip icmp rate-limit unreachable
+!
+!
+!
+!
+!
+!
+no ip domain lookup
+ip domain name lgomez.lab
+ip cef
+no ipv6 cef
+!
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+username admin privilege 15 secret 5 $1$O0qb$RXdsI8m46VqbG.un0mknF1
+!
+!
+!
+!
+!
+ip tcp synwait-time 5
+ip ssh time-out 60
+ip ssh version 2
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ ip address 10.7.1.1 255.255.255.0
+ duplex full
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+access-list 10 permit 10.7.1.10
+access-list 10 deny   any log
+!
+!
+!
+control-plane
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line vty 0 4
+ access-class 10 in
+ login local
+ transport input ssh
+!
+!
+end
+
+R1-LGomez0701#
