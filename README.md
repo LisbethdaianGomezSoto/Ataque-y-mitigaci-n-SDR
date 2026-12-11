@@ -200,7 +200,7 @@ examen-final-telnet-ssh/
 │   ├── banner.svg
 │   ├── divisor-ataque.svg
 │   ├── divisor-mitigacion.svg
-│   ├── 01_topologia.png              ← pendiente (ver nota en la sección Topología)
+│   ├── 01_topologia.png              
 │   ├── 02_verificacion_ip_r1.png
 │   ├── 03_span_sw1.png
 │   ├── 04_interfaces_sw1.png
@@ -216,7 +216,7 @@ examen-final-telnet-ssh/
 │   ├── 14_ssh_stream_cifrado.png
 │   └── 15_ssh_habilitado_sw1.png
 └── scripts/
-    └── .gitkeep   (carpeta vacía; no se usaron scripts adicionales)
+    └── 
 ```
 
 ---
