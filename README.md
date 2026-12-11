@@ -29,7 +29,6 @@ Todo el ataque se ejecutó únicamente contra equipos y cuentas de prueba creada
   <img src="imagenes/01_topologia.png" alt="Topología del laboratorio" width="80%">
 </p>
 
-> ⚠️ **Pendiente:** falta incrustar el screenshot del lienzo de GNS3 con la topología completa. Debe mostrarse el nombre y la matrícula de la estudiante **visibles sobre el propio diagrama** (no solo en esta tabla), por ejemplo en una nota de texto dentro del lienzo de GNS3.
 
 | Rol | Hostname | Interfaz | IP |
 |---|---|---|---|
