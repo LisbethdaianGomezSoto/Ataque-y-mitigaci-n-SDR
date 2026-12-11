@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="'Segoe UI', Roboto, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#041a10"/><stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <filter id="sh3" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg3)"/>
+  <text x="60" y="60" fill="#a7f3d0" font-size="30" font-weight="700">🟢 Mitigación: Migración a SSHv2</text>
+  <text x="60" y="90" fill="#94a3b8" font-size="15">Aplicado en R1-LGomez0701 y SW1-LGomez0701 · Telnet deshabilitado · ACL de origen</text>
+  <line x1="60" y1="108" x2="1140" y2="108" stroke="#065f46" stroke-width="2"/>
+
+  <!-- Consola Cisco -->
+  <g filter="url(#sh3)">
+    <rect x="70" y="140" width="520" height="500" rx="14" fill="#0b1220" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="70" y="140" width="520" height="34" rx="14" fill="#064e3b"/>
+    <rect x="70" y="160" width="520" height="14" fill="#064e3b"/>
+    <text x="90" y="162" fill="#a7f3d0" font-size="12" font-family="monospace" font-weight="700">R1-LGomez0701(config)#</text>
+
+    <text x="90" y="200" fill="#10b981" font-size="12" font-family="monospace">ip domain-name lgomez.lab</text>
+    <text x="90" y="222" fill="#10b981" font-size="12" font-family="monospace">service password-encryption</text>
+    <text x="90" y="244" fill="#64748b" font-size="12" font-family="monospace">!</text>
+    <text x="90" y="266" fill="#10b981" font-size="12" font-family="monospace">crypto key generate rsa modulus 2048</text>
+    <text x="90" y="288" fill="#10b981" font-size="12" font-family="monospace">ip ssh version 2</text>
+    <text x="90" y="310" fill="#10b981" font-size="12" font-family="monospace">ip ssh time-out 60</text>
+    <text x="90" y="332" fill="#10b981" font-size="12" font-family="monospace">ip ssh authentication-retries 3</text>
+    <text x="90" y="354" fill="#64748b" font-size="12" font-family="monospace">!</text>
+    <text x="90" y="376" fill="#10b981" font-size="12" font-family="monospace">access-list 10 permit host 10.7.1.10</text>
+    <text x="90" y="398" fill="#10b981" font-size="12" font-family="monospace">access-list 10 deny any log</text>
+    <text x="90" y="420" fill="#64748b" font-size="12" font-family="monospace">!</text>
+    <text x="90" y="442" fill="#10b981" font-size="12" font-family="monospace">line vty 0 4</text>
+    <text x="90" y="464" fill="#34d399" font-size="12" font-family="monospace"> login local</text>
+    <text x="90" y="486" fill="#34d399" font-size="12" font-family="monospace"> transport input ssh</text>
+    <text x="90" y="508" fill="#34d399" font-size="12" font-family="monospace"> access-class 10 in</text>
+    <text x="90" y="530" fill="#64748b" font-size="12" font-family="monospace">!</text>
+    <text x="90" y="552" fill="#fbbf24" font-size="12" font-family="monospace" font-weight="700">✗ Telnet eliminado · ✓ SSHv2 activo</text>
+    <text x="90" y="580" fill="#10b981" font-size="12" font-family="monospace">R1-LGomez0701(config)# show ip ssh</text>
+    <text x="90" y="602" fill="#f8fafc" font-size="12" font-family="monospace">SSH Enabled - version 2.0</text>
+  </g>
+
+  <!-- Tabla de controles -->
+  <g filter="url(#sh3)">
+    <rect x="620" y="140" width="520" height="500" rx="14" fill="#0b1220" stroke="#334155" stroke-width="1.5"/>
+    <text x="640" y="175" fill="#a7f3d0" font-size="15" font-weight="700">📋 ¿Qué hace cada control?</text>
+    <line x1="640" y1="188" x2="1120" y2="188" stroke="#1e293b" stroke-width="1.5"/>
+
+    <rect x="640" y="205" width="480" height="58" rx="8" fill="#1e293b"/>
+    <text x="655" y="228" fill="#34d399" font-size="12" font-family="monospace" font-weight="700">ip domain-name</text>
+    <text x="655" y="248" fill="#cbd5e1" font-size="11">Requisito para generar llaves RSA.</text>
+
+    <rect x="640" y="273" width="480" height="58" rx="8" fill="#1e293b"/>
+    <text x="655" y="296" fill="#34d399" font-size="12" font-family="monospace" font-weight="700">crypto key generate rsa</text>
+    <text x="655" y="316" fill="#cbd5e1" font-size="11">Genera el par de llaves para cifrar SSH.</text>
+
+    <rect x="640" y="341" width="480" height="58" rx="8" fill="#1e293b"/>
+    <text x="655" y="364" fill="#34d399" font-size="12" font-family="monospace" font-weight="700">ip ssh version 2</text>
+    <text x="655" y="384" fill="#cbd5e1" font-size="11">Fuerza SSHv2, descarta la v1 vulnerable.</text>
+
+    <rect x="640" y="409" width="480" height="58" rx="8" fill="#1e293b"/>
+    <text x="655" y="432" fill="#34d399" font-size="12" font-family="monospace" font-weight="700">transport input ssh</text>
+    <text x="655" y="452" fill="#cbd5e1" font-size="11">Deshabilita Telnet en las líneas vty.</text>
+
+    <rect x="640" y="477" width="480" height="58" rx="8" fill="#1e293b"/>
+    <text x="655" y="500" fill="#34d399" font-size="12" font-family="monospace" font-weight="700">access-class 10 in</text>
+    <text x="655" y="520" fill="#cbd5e1" font-size="11">Solo 10.7.1.10 puede administrar; resto deny.</text>
+
+    <rect x="640" y="545" width="480" height="58" rx="8" fill="#022c22" stroke="#10b981"/>
+    <text x="655" y="568" fill="#fbbf24" font-size="12" font-weight="700">🔐 Resultado</text>
+    <text x="655" y="588" fill="#d1fae5" font-size="11">Toda sesión cifrada · Telnet bloqueado · ACL activa</text>
+  </g>
+
+  <text x="60" y="680" fill="#475569" font-size="12">Lisbeth Gómez · Matrícula 2025-0701 · Misma configuración aplicada en R1 y SW1</text>
+</svg>
