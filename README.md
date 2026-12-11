@@ -194,6 +194,18 @@ A diferencia de la sesión Telnet, aquí no existe ningún punto del flujo donde
 
 ---
 
+## 📁 Configuraciones finales (Running-Config)
+
+Para auditar el laboratorio, se adjuntan los archivos con las configuraciones finales extraídas directamente de los equipos mediante el comando `show running-config`:
+
+*   🖧 **Router:** [`configs/R1-LGomez0701_running-config.txt`](configs/R1-LGomez0701_running-config.txt)
+*   🔀 **Switch:** [`configs/SW1-LGomez0701_running-config.txt`](configs/SW1-LGomez0701_running-config.txt)
+
+*(Nota: En estos archivos se puede verificar que `transport input ssh` está activo, que las llaves RSA fueron generadas y que la ACL 10 está aplicada).*
+
+---
+
+
 ## 📂 Estructura del repositorio
 
 ```
@@ -201,12 +213,17 @@ examen-final-telnet-ssh/
 ├── README.md
 ├── configs/
 │   ├── R1-LGomez0701.cfg
-│   └── SW1-LGomez0701.cfg
+│   ├── SW1-LGomez0701.cfg
+│   ├── R1-LGomez0701_running-config.txt
+│   └── SW1-LGomez0701_running-config.txt
 ├── imagenes/
 │   ├── banner.svg
+│   ├── banner-final.svg
 │   ├── divisor-ataque.svg
 │   ├── divisor-mitigacion.svg
-│   ├── 01_topologia.png              
+│   ├── 01_topologia.svg
+│   ├── 02_ataque_telnet.svg
+│   ├── 03_mitigacion_ssh.svg
 │   ├── 02_verificacion_ip_r1.png
 │   ├── 03_span_sw1.png
 │   ├── 04_interfaces_sw1.png
@@ -222,7 +239,7 @@ examen-final-telnet-ssh/
 │   ├── 14_ssh_stream_cifrado.png
 │   └── 15_ssh_habilitado_sw1.png
 └── scripts/
-    └── 
+    └── .gitkeep
 ```
 
 ---
