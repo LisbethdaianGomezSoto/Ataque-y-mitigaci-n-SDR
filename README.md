@@ -117,6 +117,10 @@ Telnet transmite **todo** el contenido de la sesión —usuario, contraseña y c
 
 ## 🔐 Mitigación: migración a SSHv2
 
+<p align="center">
+  <img src="imagenes/03_mitigacion_ssh.svg" alt="Mitigación SSHv2 y ACL" width="90%">
+</p>
+
 Se aplicó la misma lógica de mitigación en **ambos equipos de red** —`R1-LGomez0701` y `SW1-LGomez0701`— ya que los dos se administraban originalmente por Telnet (ver [`configs/R1-LGomez0701.cfg`](configs/R1-LGomez0701.cfg) y [`configs/SW1-LGomez0701.cfg`](configs/SW1-LGomez0701.cfg) completos):
 
 ```
