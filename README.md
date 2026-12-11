@@ -227,4 +227,7 @@ examen-final-telnet-ssh/
 
 ---
 
-<p align="center"><sub>Lisbeth Gómez · Matrícula 2025-0701 · Laboratorio aislado en GNS3</sub></p>
+<p align="center">
+  <img src="imagenes/banner-final.svg" alt="Footer del repositorio" width="100%">
+</p>
+
