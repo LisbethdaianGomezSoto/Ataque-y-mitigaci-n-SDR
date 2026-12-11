@@ -1,0 +1,16 @@
+## 💻 Ataque: captura de sesión Telnet
+
+Con el puerto espejo activo, se abrió Wireshark en `kaliii-1` (interfaz `eth0`, recibiendo el tráfico espejado desde `Gi0/2`) con el filtro `tcp.port == 23`, y desde `Windows10-1` se inició una sesión Telnet real hacia el router (`telnet 10.7.1.1`). El efecto se capturó en vivo: los paquetes `TELNET` aparecen en tiempo real en la lista de Wireshark mientras la sesión transcurre.
+
+<!-- 👇 AGREGA ESTO 👇 -->
+<p align="center">
+  <img src="imagenes/02_ataque_telnet.svg" alt="Flujo del ataque Telnet" width="90%">
+</p>
+<!-- 👆 HASTA AQUÍ 👆 -->
+
+<p align="center">
+  <img src="imagenes/07_ataque_wireshark_vivo.png" alt="Captura en vivo del ataque Telnet" width="85%">
+</p>
+
+### Evidencia: credenciales en texto claro
+...
