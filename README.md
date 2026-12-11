@@ -178,7 +178,7 @@ La misma mitigación se aplicó y se verificó en `SW1-LGomez0701`: tras generar
   <img src="imagenes/12_telnet_rechazado.png" alt="Telnet rechazado" width="70%">
 </p>
 
-**El tráfico va cifrado** — se repitió exactamente el mismo procedimiento de captura en vivo con Wireshark en `kaliii-1`, ahora con el filtro `tcp.port == 22`. Todos los paquetes se etiquetan como protocolo `SSHv2` y contenido `Encrypted packet`:
+**El tráfico va cifrado** — se repitió exactamente el mismo procedimiento de captura en vivo con Wireshark en `kali`, ahora con el filtro `tcp.port == 22`. Todos los paquetes se etiquetan como protocolo `SSHv2` y contenido `Encrypted packet`:
 
 <p align="center">
   <img src="imagenes/13_ssh_vivo_cifrado.png" alt="Captura en vivo del tráfico SSH cifrado" width="85%">
